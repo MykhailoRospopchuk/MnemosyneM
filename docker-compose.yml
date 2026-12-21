@@ -1,0 +1,17 @@
+services:
+  mnemosynem:
+    build: .
+    container_name: mnemosynem-bot
+    restart: unless-stopped
+    env_file:
+      - /opt/mnemosynem/.env
+    environment:
+      DB_PATH: /data/mnemosynem.db
+      FASTEMBED_CACHE_DIR: /data/fastembed_cache
+    volumes:
+      - /opt/mnemosynem/data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
